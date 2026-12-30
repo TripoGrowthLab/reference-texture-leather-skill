@@ -21,3 +21,17 @@ The control flattens the first group of UV triangles covering at least one tenth
 ## Execution boundary
 
 The cloud run used the actual GLB and reference image via Tripo Studio MCP in Codex. The web attachment test did not submit a ChatGPT message. The renders use the output mesh with the same camera elevation and opposite azimuths. Only the base color map was present. A separate PBR attempt on the reference-textured asset failed. The task result gave no cause.
+## glTF validation
+
+The [initial export](https://github.com/TripoGrowthLab/reference-texture-leather-skill/blob/2509d95e99e1c8dcda4b7c8a6930d7df32bb4ea7/examples/textured.glb) contained two zero-length tangents. It had only a base color texture. The checked-in sample removes that unused channel. We compared the positions, normals, UVs, triangle indices and PNG with the original byte for byte. Run the [repacker](../scripts/prepare_case.py) only on this exact export. A normal-mapped model needs a separate review of its tangent basis.
+
+```sh
+python3 scripts/prepare_case.py original-case.glb new-case.glb
+```
+
+Khronos glTF Validator 2.0.0-dev.3.10 reported zero errors and zero warnings on the repacked GLB.
+
+| File | SHA-256 |
+| --- | --- |
+| Original | `6ca65e61da6a8cbb71f5d693d5f4b8f532b2c812c6503485c51255cef8bfe215` |
+| Repacked | `dccb2d89730267dbad46dd55514b5a37792d299eb50fb174b083796fd33fa97e` |
