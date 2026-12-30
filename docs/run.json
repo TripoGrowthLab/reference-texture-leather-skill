@@ -1,0 +1,32 @@
+{
+  "generation_prompt": "Single unpainted travel camera case, rigid compact rectangular form, round corners, smooth raised border, centered top handle, front flap with plain clasp and two buckled straps, clearly modeled edges and stitching, flat base. No logo, no lettering, no supporting objects.",
+  "tasks": [
+    {
+      "task_type": "text_to_model",
+      "model_version": "v3.5-20261108",
+      "status": "success",
+      "create_time": "2026-12-30T19:18:52.243Z",
+      "finish_time": "2026-12-30T19:19:56.789Z",
+      "family": "hd",
+      "texture": false
+    },
+    {
+      "task_type": "import_model",
+      "model_version": "default",
+      "status": "success",
+      "create_time": "2026-12-30T19:25:55.859Z",
+      "finish_time": "2026-12-30T19:26:00.704Z"
+    },
+    {
+      "task_type": "texture",
+      "model_version": "S-v1.0-20261209",
+      "status": "success",
+      "create_time": "2026-12-30T19:26:13.402Z",
+      "finish_time": "2026-12-30T19:27:07.791Z",
+      "texture_quality": "standard",
+      "texture_mode": "native",
+      "delight": true,
+      "texture_alignment": "geometry"
+    }
+  ]
+}
