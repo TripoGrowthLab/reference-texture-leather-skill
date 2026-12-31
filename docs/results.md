@@ -1,5 +1,15 @@
 # Texture checks in Blender 5.2.2
 
+**English** · [简体中文](results.zh.md)
+
+**Can I reuse this texture on the original mesh?** Check the UV layout and triangle correspondence first. The exported case has eight fewer triangles, even though its overall dimensions match. Use a copy of the textured mesh for the initial review.
+
+| Question | Evidence | Next check |
+| --- | --- | --- |
+| Did both files reach the generation tool? | The [web draft](attachment-check.json) stopped before sending. The actual run used Tripo Studio MCP in Codex. | Verify the model and reference inputs in your connected agent. |
+| Is the surface fully textured? | Valid UV area was 99.992%. | Rotate the case and inspect the [underside and handle](locations.jpg). |
+| Does it include full PBR? | The output has one base color image. | Inspect material bindings before relying on a normal map. |
+
 ## What counts as useful UV coverage
 
 The case has one 2,048 × 2,048 color map. The source and output have the same axis-aligned dimensions within the recorded precision. The input has 210,644 triangles and the export has 210,636. Do not assume that vertex indices, skin weights or topology survived.
@@ -21,6 +31,7 @@ The control flattens the first group of UV triangles covering at least one tenth
 ## Execution boundary
 
 The cloud run used the actual GLB and reference image via Tripo Studio MCP in Codex. The web attachment test did not submit a ChatGPT message. The renders use the output mesh with the same camera elevation and opposite azimuths. Only the base color map was present. A separate PBR attempt on the reference-textured asset failed. The task result gave no cause.
+
 ## glTF validation
 
 The [initial export](https://github.com/TripoGrowthLab/reference-texture-leather-skill/blob/2509d95e99e1c8dcda4b7c8a6930d7df32bb4ea7/examples/textured.glb) contained two zero-length tangents. It had only a base color texture. The checked-in sample removes that unused channel. We compared the positions, normals, UVs, triangle indices and PNG with the original byte for byte. Run the [repacker](../scripts/prepare_case.py) only on this exact export. A normal-mapped model needs a separate review of its tangent basis.

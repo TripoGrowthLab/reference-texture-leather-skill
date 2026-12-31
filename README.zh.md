@@ -29,7 +29,7 @@ blender -b --factory-startup --python-exit-code 1 --python scripts/check.py -- -
 
 运行 `blender --factory-startup --python scripts/markers.py` 定位色差最大的 8 处。明线和皮边也可能产生色差，需要目视确认。网页测试停在发送前，不能据此证明 ChatGPT 能直接返回贴好图的 GLB。实际导出只有基础色贴图。
 
-[实测结果](docs/results.md) · [操作步骤与排错](docs/workflow.md) · [智能体操作指引](SKILL.md)
+[实测结果与排错](docs/results.zh.md) · [操作步骤与排错](docs/workflow.md) · [智能体操作指引](SKILL.md)
 
 ## 换成自己的模型
 
